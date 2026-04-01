@@ -1,0 +1,85 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="urlName1">urlName</variable>
+    <variable id="answer1">answer</variable>
+  </variables>
+  <block type="variables_set" x="20" y="20">
+    <field name="VAR" id="urlName1">urlName</field>
+    <value name="VALUE">
+      <block type="text">
+        <field name="TEXT">https://api.chucknorris.io/jokes/random</field>
+      </block>
+    </value>
+    <next>
+      <block type="variables_set">
+        <field name="VAR" id="answer1">answer</field>
+        <value name="VALUE">
+          <block type="httprequest">
+            <field name="TypeOutput">JSON</field>
+            <field name="TypeRequest">GET</field>
+            <value name="TheUrl">
+              <shadow type="text">
+                <field name="TEXT">https://api.chucknorris.io/jokes/random</field>
+              </shadow>
+              <block type="variables_get">
+                <field name="VAR" id="urlName1">urlName</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="text_print">
+            <value name="TEXT">
+              <block type="text">
+                <field name="TEXT">Fifty Shades of Chuck Norris</field>
+              </block>
+            </value>
+            <next>
+              <block type="text_print">
+                <value name="TEXT">
+                  <block type="getproperty">
+                    <field name="objectName">object</field>
+                    <field name="prop">property</field>
+                    <value name="ObjectToChange">
+                      <block type="variables_get">
+                        <field name="VAR" id="answer1">answer</field>
+                      </block>
+                    </value>
+                    <value name="PropertyName">
+                      <block type="text">
+                        <field name="TEXT">value</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="ttsBlock">
+                    <value name="NAME">
+                      <shadow type="text">
+                        <field name="TEXT">Talk like Chuck</field>
+                      </shadow>
+                      <block type="getproperty">
+                        <field name="objectName">object</field>
+                        <field name="prop">property</field>
+                        <value name="ObjectToChange">
+                          <block type="variables_get">
+                            <field name="VAR" id="answer1">answer</field>
+                          </block>
+                        </value>
+                        <value name="PropertyName">
+                          <block type="text">
+                            <field name="TEXT">value</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </next>
+  </block>
+</xml>

@@ -120,6 +120,12 @@
         "blocks":  "text;trycatchfinally;getproperty;httprequest;text_print;ttsBlock"
     },
     {
+        "id":  "fifty_shades_chuck_norris",
+        "description":  "fifty shades of chuck norris joke",
+        "categories":  "funny",
+        "blocks":  "text;getproperty;httprequest;text_print;ttsBlock"
+    },
+    {
         "id":  "TTS",
         "description":  "text to speech",
         "categories":  "audio",
