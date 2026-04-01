@@ -1,7 +1,7 @@
 import { Observable, map, tap, from, forkJoin, switchMap, of, filter } from "rxjs";
 import { ajax, AjaxResponse } from "rxjs/ajax";
 import { DetectFramework } from "../../AppFiles/detectGlobal";
-import BlocklyReturnSwagger from "../../BlocklyReusable/BlocklyReturnSwagger";
+import BlocklyReturnSwagger from "../../BlocklyReusable/BlocklyReturnSwagger.1";
 import { LinksSwagger } from "../../BlocklyReusable/LinkSwagger";
 
 export default class ExistingSwagger {

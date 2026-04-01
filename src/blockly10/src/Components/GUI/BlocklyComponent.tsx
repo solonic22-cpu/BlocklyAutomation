@@ -22,7 +22,7 @@ import {shadowBlockConversionChangeListener} from '@blockly/shadow-block-convert
 import {CrossTabCopyPaste} from '@blockly/plugin-cross-tab-copy-paste';
 import {Backpack} from '@blockly/workspace-backpack';
 import ExistingSwagger from '../Swagger/ExistingSwagger';
-import BlocklyReturnSwagger from '../../BlocklyReusable/BlocklyReturnSwagger';
+import BlocklyReturnSwagger from "../../BlocklyReusable/BlocklyReturnSwagger.1";
 import { SettingsBA } from './settings/Settings';
 import { useParams } from 'react-router-dom';
 import AllNewBlocks from '../../BlocklyReusable/allNewBlocks';

@@ -1,1079 +1,122 @@
-import * as Blockly from 'blockly';
+# Managing policies and features for GitHub Copilot in your organization
+
+Control the availability of GitHub Copilot features and models for users granted a license by your organization.
+
+Copilot policies are also managed at the enterprise level. If your organization is part of an enterprise, and explicit settings have been selected at the enterprise level, you cannot override those settings at the organization level. For information on how policies combine, see [GitHub Copilot policies to control availability of features and models](/en/copilot/concepts/policies).
+
+## Enabling Copilot features and models in your organization
+
+1. In the upper-right corner of GitHub, click your profile picture, then click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-organization" aria-label="organization" role="img"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM3.75 6h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 3.75A.75.75 0 0 1 3.75 3h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 3.75Zm4 3A.75.75 0 0 1 7.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 7 6.75ZM7.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 9.75A.75.75 0 0 1 3.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 9.75ZM7.75 9h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path></svg> Organizations**.
+2. Next to the organization, click **Settings**.
+3. In the sidebar, under "Code, planning, and automation", click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-copilot" aria-label="copilot" role="img"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg> Copilot**.
+   * Click **Policies** to edit the policies that control privacy and availability of features.
+   * Click **Models** to edit the policies that control availability of models beyond the basic models provided with Copilot, which may incur additional costs.
+4. For each policy you want to configure, click the dropdown menu and select an enforcement option.
+
+> \[!NOTE]
+> The **MCP servers in Copilot** policy controls use where MCP server support is generally available (GA). This policy does not control access and permissions for the GitHub MCP server in third-party host applications (like Cursor, Windsurf or Claude). For more information on controlling access to the GitHub MCP server, see the [Policies and Governance](https://github.com/github/github-mcp-server/blob/main/docs/policies-and-governance.md#control-mechanisms) documentation in the GitHub MCP Server repository.
+
+## Enabling or disabling third-party coding agents in your repositories
+
+> \[!NOTE]
+>
+> * Third-party agents are available in the GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, and GitHub Copilot Enterprise plans.
+
+You can choose whether to allow the following coding agents to be enabled in your organization:
+
+* Anthropic Claude
+* OpenAI Codex
+
+Coding agents have access to the same repositories that Copilot coding agent has been enabled in.
+
+To enable coding agents:
+
+1. In the upper-right corner of GitHub, click your profile picture, then click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-organization" aria-label="organization" role="img"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM3.75 6h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 3.75A.75.75 0 0 1 3.75 3h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 3.75Zm4 3A.75.75 0 0 1 7.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 7 6.75ZM7.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 9.75A.75.75 0 0 1 3.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 9.75ZM7.75 9h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path></svg> Organizations**.
+2. Next to the organization, click **Settings**.
+3. In the sidebar, under "Code, planning, and automation", click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-copilot" aria-label="copilot" role="img"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg> Copilot**, and then click **coding agent**.
+4. In the sidebar, under **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-copilot" aria-label="copilot" role="img"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg> Copilot**, click **Coding agent**.
+5. On the Copilot coding agent page, under "Partner agents", click the toggle to enable the third-party agent you want to use.
+
+## Opting in to previews or feedback
+
+If your organization has a Copilot Business or Copilot Enterprise plan and you enable "Copilot in GitHub.com", two additional options are displayed:
+
+* **Opt in to user feedback collection:** If enabled, users will see options to provide feedback on selected Copilot features.
+* **Opt in to preview features:** If enabled, users can test new Copilot features that are not yet generally available. Be aware that previews of features may have flaws, and the features may be changed or discontinued at any time.
+
+## Further reading
+
+* [GitHub Copilot Trust Center](https://copilot.github.trust.page)
+* [Finding public code that matches GitHub Copilot suggestions](/en/copilot/using-github-copilot/finding-public-code-that-matches-github-copilot-suggestions)
+* [Setting up GitHub Copilot for your enterprise](/en/enterprise-cloud@latest/copilot/setting-up-github-copilot/setting-up-github-copilot-for-your-enterprise)# Managing policies and features for GitHub Copilot in your organization
+
+Control the availability of GitHub Copilot features and models for users granted a license by your organization.
+
+Copilot policies are also managed at the enterprise level. If your organization is part of an enterprise, and explicit settings have been selected at the enterprise level, you cannot override those settings at the organization level. For information on how policies combine, see [GitHub Copilot policies to control availability of features and models](/en/copilot/concepts/policies).
+
+## Enabling Copilot features and models in your organization
+
+1. In the upper-right corner of GitHub, click your profile picture, then click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-organization" aria-label="organization" role="img"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM3.75 6h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 3.75A.75.75 0 0 1 3.75 3h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 3.75Zm4 3A.75.75 0 0 1 7.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 7 6.75ZM7.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 9.75A.75.75 0 0 1 3.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 9.75ZM7.75 9h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path></svg> Organizations**.
+2. Next to the organization, click **Settings**.
+3. In the sidebar, under "Code, planning, and automation", click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-copilot" aria-label="copilot" role="img"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg> Copilot**.
+   * Click **Policies** to edit the policies that control privacy and availability of features.
+   * Click **Models** to edit the policies that control availability of models beyond the basic models provided with Copilot, which may incur additional costs.
+4. For each policy you want to configure, click the dropdown menu and select an enforcement option.
+
+> \[!NOTE]
+> The **MCP servers in Copilot** policy controls use where MCP server support is generally available (GA). This policy does not control access and permissions for the GitHub MCP server in third-party host applications (like Cursor, Windsurf or Claude). For more information on controlling access to the GitHub MCP server, see the [Policies and Governance](https://github.com/github/github-mcp-server/blob/main/docs/policies-and-governance.md#control-mechanisms) documentation in the GitHub MCP Server repository.
+
+## Enabling or disabling third-party coding agents in your repositories
+
+> \[!NOTE]
+>
+> * Third-party agents are available in the GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, and GitHub Copilot Enterprise plans.
+
+You can choose whether to allow the following coding agents to be enabled in your organization:
+
+* Anthropic Claude
+* OpenAI Codex
+
+Coding agents have access to the same repositories that Copilot coding agent has been enabled in.
+
+To enable coding agents:
+
+1. In the upper-right corner of GitHub, click your profile picture, then click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-organization" aria-label="organization" role="img"><path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.749.749 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM3.75 6h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 3.75A.75.75 0 0 1 3.75 3h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 3.75Zm4 3A.75.75 0 0 1 7.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 7 6.75ZM7.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 9.75A.75.75 0 0 1 3.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 9.75ZM7.75 9h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z"></path></svg> Organizations**.
+2. Next to the organization, click **Settings**.
+3. In the sidebar, under "Code, planning, and automation", click **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-copilot" aria-label="copilot" role="img"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg> Copilot**, and then click **coding agent**.
+4. In the sidebar, under **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-copilot" aria-label="copilot" role="img"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg> Copilot**, click **Coding agent**.
+5. On the Copilot coding agent page, under "Partner agents", click the toggle to enable the third-party agent you want to use.
+
+## Opting in to previews or feedback
+
+If your organization has a Copilot Business or Copilot Enterprise plan and you enable "Copilot in GitHub.com", two additional options are displayed:
+
+* **Opt in to user feedback collection:** If enabled, users will see options to provide feedback on selected Copilot features.
+* **Opt in to preview features:** If enabled, users can test new Copilot features that are not yet generally available. Be aware that previews of features may have flaws, and the features may be changed or discontinued at any time.
+
+## Further reading
+
+* [GitHub Copilot Trust Center](https://copilot.github.trust.page)
+* [Finding public code that matches GitHub Copilot suggestions](/en/copilot/using-github-copilot/finding-public-code-that-matches-github-copilot-suggestions)
+* [Setting up GitHub Copilot for your enterprise](/en/enterprise-cloud@latest/copilot/setting-up-github-copilot/setting-up-github-copilot-for-your-enterprise)import * as Blockly from 'blockly';
 // import *  as SwaggerClient from 'swagger-client';
-interface operations{
+export interface operations{
   controller: any,
   id:any
 }
-interface fieldXmlFunctions{
+export interface fieldXmlFunctions{
   id: string,
   gui:string,
   methodAPI:any
 }
-interface KV{
+export interface KV{
   key:string,
   value:any
 }
-interface IDOPs{
+export interface IDOPs{
   id:string,
   nrOps:number
 }
-declare var require: any;
+export declare var require: any;
 
-export default class BlocklyReturnSwagger {
-  constructor(public swaggerUrl: string, public baseUrlOfApp:string) {}
 
-  GenerateBlocks: any[] = [];
-  GenerateFunctions: any[] = [];
-  fieldXMLObjects: string[] = [];
-  fieldXMLFunctions: fieldXmlFunctions[] = [];
-  hasError: boolean = true;
-  paths: IDOPs[] = [];
-  name: string = '';
-  operations: operations[] = [];
-  basePath:string='';
-  tagsSwagger: [] = []; 
-  openApiDocument: any = null;
-  cacheCategSwaggerFromPaths :string[]= [];
-  
-  async ParseSwagger() {
-    var self = this;
-    self.fieldXMLObjects.push(`<label text="${self.swaggerUrl}"></label>`);
-    self.fieldXMLFunctions.push({id:'',gui:`<label text="${self.swaggerUrl}"></label>`, methodAPI:null});
-    var r:any =null;
-    try{
-    // const SwaggerParser = require("@api-platform/api-doc-parser/lib/openapi3/parseOpenApi3Documentation");
-    // var q = await SwaggerParser.default(this.swaggerUrl);
-    //var r = q.response;
-    let SwaggerParser  = require('swagger-client');
-    var q = await SwaggerParser.default(this.swaggerUrl);
-    // if(this.swaggerUrl.indexOf('blockly')>0){
-    //   console.log("b__",q.spec.paths);
-    //     console.log("b__",q.spec.paths["MathDivideRest"]);
-    //     console.log("b__",q.apis["MathDivideRest"]);
-    // }
-        r=q.spec;
-    }
-    catch(e){
-      console.error(`parseSwagger ${this.swaggerUrl}`,e);      
-      self.fieldXMLObjects.push(`<label text='Error parsing!'></label>`); 
-      return this;
-    }
-    
-    this.hasError = false;
-    
-    this.basePath= r.basePath ||'';
-    
-    if(this.basePath.length === 0){
-      if(r.servers && r.servers.length>0){
-        this.basePath=r.servers[0].url;
-      }
-    }
-    // console.log("basepath"+ this.swaggerUrl,this.basePath);
-    //var r = q.response;
-    // console.log(r.paths);
-    var data=r.components?.schemas;
-    if(data == null || data === undefined){
-      //console.log(this.swaggerUrl,data);
-      data=r.definitions;
-    }
-    
-    if (data) {
-      var keys = Object.keys(data).sort();
-      keys.forEach(function (key) {
-        // console.log(key);
-
-        var schema = data[key];
-        var objPropString = self.findProperties(schema);
-        var xmlBlockShow=`<block type="${key}">`;
-        objPropString.forEach(function (prop) {
-          //console.log('y_'+prop.key,prop);
-          if(prop.value && prop.value.type){
-            var shadow=self.GenerateShadowField(prop.value.type, prop.key,null);
-            
-            if(shadow.length>0){
-              //xmlBlockShow += `<field name="${prop.key}">${shadow}</field>`;
-              var shadowBlock=`<value name="val_${prop.key}">${shadow}</value>`;
-              // if(prop.key=='authority'){
-              //   console.log('z'+prop.key,shadowBlock);
-              // }
-              xmlBlockShow+=shadowBlock;
-            }
-          }
-        });
-        xmlBlockShow+='</block>';
-        self.fieldXMLObjects.push(xmlBlockShow);
-
-        self.GenerateBlocks.push(self.GenerateBlock(schema, key));
-      });
-    }
-    else{
-      console.log("_A",r);
-    }
-
-    if (r.paths) {
-      Object.keys(r.paths).forEach(function (key) {
-        var path = r.paths[key];
-        self.paths.push({id: key, nrOps: Object.keys(path).length});
-        Object.keys(path).forEach(function (oo) {
-          var ops = path[oo];
-          // if(ops && ops["tags"]){
-          //     console.log('z_',ops["tags"]);0
-          // }
-          self.GenerateFunctions.push(
-            self.GenerateFunction(path, key, ops, oo)
-          );
-        });
-      });
-    }
-    self.openApiDocument = r;
-    // console.log(self.openApiDocument);
-    return self;
-  }
-  categSwagger():string {
-    //var h = this.findHostNameRegular();
-    //h = h.split(".").join("");
-    //var max = 5;
-    //if (h.length > max) var first = h.substring(0, max);
-    var categ = this.nameCategSwagger();
-    return (
-      '<category name="Objects' +
-      '" custom="objects_' +
-      categ +
-      '"></category>' +
-      '<category name="AllApi' +
-      '" custom="AllApi_' +
-      categ +
-      '"></category>'
-    );
-    
-  }
-  GenerateBlock(schema:any, key:any) {
-    
-    var self = this;
-    var blocklyTypeName = key;
-    //var props = "";
-    var objPropString = self.findProperties(schema);
-
-    return function (blocks:any, javaScript:any, ws: Blockly.WorkspaceSvg) {
-         //console.log('fix for #38 this is ws',ws);
-         //console.log('fix for #38 this is main',Blockly.getMainWorkspace());
-      if(!Blockly.getMainWorkspace()){
-        console.log('fix for #38 set mainWorkspace');
-        (Blockly as any)["mainWorkspace"] = ws;
-        console.log('fix for #38  after focus',Blockly.getMainWorkspace());
-
-      }  
-
-      blocks[blocklyTypeName] = {
-        init: function () {
-          //this.setInputsInline(true);
-         
-          var isEnum=false;
-          var arrValue:any[][] = [];
-          if(schema.enum){
-            isEnum=true;
-            //console.log('#38  here in GenerateBlock from api is ',Blockly.getMainWorkspace());
-            var keys= Object.keys(schema.enum);
-            if(schema['x-enumNames']){
-              arrValue = keys.map((it)=>{
-                return [schema['x-enumNames'][it],it];
-              });
-            }
-            else
-              arrValue=keys.map((it)=>{
-                return [schema.enum[it],it];
-              });
-           
-          }
-          
-          var b= this.appendDummyInput()
-              .appendField(key);
-          
-          if(isEnum){
-            arrValue= arrValue.map((it:any)=>[it[0]?.toString(),it[1]?.toString()]);   
-            var menuField= arrValue.map((it:any)=>[it[0],it[1]] as Blockly.MenuOption);                  
-            b.appendField( new Blockly.FieldDropdown(menuField),`val_${key}`);
-            
-          }
-          else{
-          //{tooltipAndpropsDef.propsDef}
-          //console.log('init', objPropString);
-          objPropString.forEach((item) => {
-            //var t = self.TranslateToBlocklyType(key.type);
-              var name=item.key;
-              if(item.value.nullable && item.value.nullable===false){
-                name +="*";
-              } 
-              if(item.value?.type){
-                var val=item.value.type||'';
-                if(val === "object"){
-                  // console.log(item);
-                  var val1= item.value["$$ref"]||'';
-                  if(val1.length>0){
-                    val = val1.substring(val1.lastIndexOf("/")+1);
-                  }
-                }
-
-                name+=":"+val;
-                
-              }
-              if(item.value['$ref']){
-                var nameRef=item.value['$ref'].replaceAll("#/components/schemas/","");
-                name+="->"+nameRef;
-              }
-            this.appendValueInput(`val_${item.key}`)
-              //   .setCheck('{property.PropertyType.TranslateToNewTypeName()}')
-              .appendField(`${name}`);
-          });
-        }
-          //this.setTooltip(`${this.swaggerUrl}`);
-          this.setOutput(true, blocklyTypeName);
-
-          this.setOnChange((changeEvent:any) =>{
-
-            var warning = '';
-            objPropString.forEach(item=>{
-
-              if (!this.getInput(`val_${item.key}`).connection.targetBlock()) {          
-              warning+=`Please add block (variable?) for  ${item.key} \r\n`;
-              }
-            });
-          
-            if(warning === '')
-              this.setWarningText(null);  
-            else
-              this.setWarningText(warning);
-          
-        });
-
-        },
-      };
-
-      javaScript[blocklyTypeName] = function (block:any) {
-        
-          //console.log(blocklyTypeName, self.openApiDocument);
-          // var actualSchema = self.openApiDocument.components.schemas[blocklyTypeName];
-          // console.log(blocklyTypeName, actualSchema);
-          
-          var isEnum=false;
-          
-          if(schema.enum){
-            isEnum=true;
-          }
-          
-          var objPropStringFound = self.findProperties(schema);
-          //console.log(blocklyTypeName, objPropStringFound);
-          const ORDER_NONE = javaScript.ORDER_NONE;
-          const ORDER_ATOMIC = javaScript.ORDER_ATOMIC;
-          var code = "";
-          var objPropString :string[]= [];
-          objPropStringFound.forEach((it:any) => {
-            let val = javaScript.valueToCode(
-              block,
-              `val_${it.key}`,
-              /*javaScript.*/ ORDER_ATOMIC
-            );
-            //console.log('found ' + val, val);
-            if (val === "") {
-              val = "null";
-            }
-            if (val == null) {
-              val = "null";
-            }
-            objPropString.push(`"${it.key}":${val}`);
-          });
-          code = "{ " + objPropString.join(",") + " }";
-
-          if(isEnum){           
-            var dropdown_name = block.getFieldValue(`val_${key}`);                    
-            code = dropdown_name;            
-          }
-          //console.log(code);
-          return [code, /*javaScript.*/ ORDER_NONE];
-        
-      };
-    };
-  }
-
-
-
-  findRootSite() {
-    var href = "";
-    // console.log('in find root ', this.openApiDocument)
-    if(this.openApiDocument?.host?.length>0){
-      var hostData=this.openApiDocument.host;
-      if (Array.isArray(hostData)){
-        href = this.openApiDocument.schemes[0] + '://' + hostData[0];
-      }
-      else if(Array.isArray(this.openApiDocument.schemes)){
-        href = this.openApiDocument.schemes[0] + '://' + hostData;
-      }
-      else{
-        try{
-          const url = new URL(this.swaggerUrl);
-          href= url.protocol +"//"+ url.host;
-        }
-        catch{
-          //assuming it is local
-          href="/";
-          //throw "cannot find host for "+ this.swaggerUrl;
-        }
-      }
-
-      // console.log('yyy',href);
-    }
-    else
-    {
-      href = this.swaggerUrl;
-    }
-    
-    var hostname = "";
-    if (href.startsWith("http://") || href.startsWith("https://")) {
-      var url = new URL(href);
-
-      hostname = url.protocol + "//" + url.hostname;
-      if (url.port.length > 0) hostname +=":"+ url.port;
-    }
-    return hostname;
-  }
-  GenerateShadowFieldOfType(blockShadowType:string):string {
-
-    return `<block type='${blockShadowType}'></block>`;
-  }
-
-  GenerateShadowField(blockShadowType:any,key:any, defaultValue:any,propsObject:any=null):string {
-           
-    switch (blockShadowType)
-    {
-        case "integer":
-        case "number":
-            var valNr=defaultValue?defaultValue:0;            
-            return `<block type='math_number'><field name='NUM'>${valNr}</field></block>`;
-
-        case "string":
-            var valStr = defaultValue?defaultValue:`please enter ${key}`;
-            return `<block type='text'><field name='TEXT'>${valStr}</field></block>`;
-
-        case "boolean":
-            var valB= defaultValue?defaultValue:"FALSE";
-            return `<block type='logic_boolean'><field name='BOOL'>${valB}</field></block>`;
-        case "array":
-            return '<block type="lists_create_with"> <mutation items="0"></mutation></block>';
-        case "object":
-          if(!propsObject){
-            return '';
-          }
-          //${it.schema.properties[key].type
-          var fieldsInside='';
-          var fieldsOutside='';
-          var nr=Object.keys(propsObject).length;
-          var iField=0;
-          Object.keys(propsObject).forEach((key) => {
-            iField++;
-            var typeProp=propsObject[key].type;
-            fieldsInside+=`<field name="${key}:${typeProp}"></field>:}`;
-            fieldsOutside+=`<field name="field${iField}">${key}:${typeProp}</field>`
-          });
-          return `<block type='object_create'>
-          <mutation numfields="${nr}">
-          ${fieldsInside}    
-                    </mutation>
-          ${fieldsOutside}            
-          </block>`;
-
-        default:            
-          return '';
-    }
-}
-
-  GenerateNameFunction(path:any, key:any, operation:any, operationKey:any):string {
-    var ret = key.replaceAll("/", "_").replaceAll("{", "__").replaceAll("}","");
-    return operationKey + "_" + ret;
-  }
-  GenerateFunction(path:any, key:any, operation:any, operationKey:any):any {
-   
-    var self = this;
-
-    var blocklyTypeName = self.GenerateNameFunction(
-      path,
-      key,
-      operation,
-      operationKey
-    );
-    // var props = "";
-    var op = operation;
-    //console.log(key);
-    //console.log(operationKey);
-    // console.log(`assets/httpImages/${operationKey}.png`);
-    
-
-    var xmlBlockShow=`<block type="text_print"> <value name="TEXT"><block type="${blocklyTypeName}">`;
-    
-    
-      //if(true || blocklyTypeName === 'post__api_DB_Departments'){
-        //this will add for val_values the shadow field
-        if(op.requestBody && op.requestBody.content){
-          //console.log("Andrei!!!", blocklyTypeName, op.requestBody);
-          var jsonResp= op.requestBody.content['application/json'];
-          if(jsonResp && jsonResp.schema){
-            var ref=jsonResp.schema["$$ref"];
-            if(ref){
-              var ofType = ref.substring(ref.lastIndexOf("/")+1);            
-              //console.log("Andrei!!!", ofType);
-              var shadowBody=self.GenerateShadowFieldOfType(ofType);
-              xmlBlockShow += `<value name="val_values">${shadowBody}</value>`;          
-              // console.log("Andrei!!!", xmlBlockShow );
-            }
-          }
-        }
-      //}
-      if (op.parameters){
-      op.parameters.forEach((it:any) => {        
-        if(it.type){
-          var shadowField=self.GenerateShadowField(it.type, it.name,null);
-          if(shadowField.length>0){
-            xmlBlockShow += `<value name="val_${it.name}">${shadowField}</value>`;
-          }
-
-        }
-        else{
-          if(it.schema && it.schema.type){
-            var shadow=self.GenerateShadowField(it.schema.type, it.name,null,it.schema.properties);
-            if(shadow.length>0){
-              xmlBlockShow += `<value name="val_${it.name}">${shadow}</value>`;
-            }
-          };
-      }
-      });
-    };
-   // add override host
-   var host="";
-   var port="";
-   try{
-     var root=self.findRootSite();
-     if((root||'').length>0){
-      var url = new URL(root);
-      host=url.hostname;
-      port= url.port;
-      console.log('find root', url, host , port);
-     }
-   }
-   catch(e){
-     //do nothing
-     console.log('find root error',e);
-   }
-   host=host?host:" ";
-   
-  //  var shadow=self.GenerateShadowField('string', 'override_host',host);
-  //  console.log('X_override_host',shadow);
-    xmlBlockShow += `<value name="val_version">
-          <block type="text">
-            <field name="TEXT">1.0</field>
-          </block>
-        </value>`;
-        //https://github.com/ignatandrei/NETCoreBlockly/issues/159        
-        /*xmlBlockShow += `
-                    <value name="override_Host">
-                    ${shadow}</value>`;          
-   
-    port=port?port:"0";
-    var shadowNew=self.GenerateShadowField('integer', 'override_port',port);
-    //  console.log('X_override_host',shadow);
-      xmlBlockShow+= `<value name="override_Port">${shadowNew}</value>`;          
-   */
-      xmlBlockShow+=`</block></value>`;
-      
-      xmlBlockShow+=`</block>`;
-    self.fieldXMLFunctions.push({id:key,gui:xmlBlockShow , methodAPI:operationKey});
-
-    return function (blocks:any, javaScript:any) {
-      blocks[blocklyTypeName] = {
-        init: function () {
-          //this.setInputsInline(true);
-          
-          
-          var displayOpKey=operationKey;
-          switch(operationKey.toString().toLowerCase()){
-            case "get":
-              displayOpKey="";
-              this.setColour(210);
-              break;
-            case "post":
-              displayOpKey="";
-              this.setColour(165);
-              break;
-            case "put":
-              displayOpKey="";
-              this.setColour(40);
-              break;
-            case "delete":
-              displayOpKey="";
-              this.setColour(10);
-              break;
-            case "patch":
-                displayOpKey="";
-                this.setColour(40);
-                break;
-              
-            default:
-              console.log(`!!!!not found ${operationKey}`);
-              this.setColour(10);
-          }
-          var str = key;
-          var last= "";
-          var categs = self.findCategSwaggerFromPaths();
-          for(var i=0;i<categs.length;i++){
-            var find='/'+categs[i]+'/';
-            var whereFind=key.indexOf(find);
-            if(whereFind>-1){
-              last = categs[i];
-              var remains=key.substring(whereFind+ find.length);
-              if(remains.length< str.length){
-                
-                str=remains;
-              }
-            }
-
-          }
-
-          if(last.length>5) last=last.substring(0,5)+"...";
-          if (str.length > 25) str = str.substring(0, 25) + "...";
-          this.appendDummyInput()
-            .appendField(new Blockly.FieldImage(`${self.baseUrlOfApp}assets/httpImages/${operationKey}.png`,90,20,operationKey))
-            .appendField(`${last} ${displayOpKey} ${str}`);
-          var root = self.findRootSite(); 
-          var OpParameters:string[]=[];         
-          if (op.parameters)
-            op.parameters.forEach((it:any) => {
-              var name= it.name;
-              OpParameters.push(name);
-              if(it.required){
-                name +="*"; 
-              }
-              if(it.type){
-                name += ":"+it.type;
-              }
-              else{
-
-                if(it.schema ){
-                  
-                  if(it.schema.enum && ("$$ref" in it.schema)){
-                    var s=it.schema["$$ref"].split("/");
-                    name += "=>"+s[s.length-1];
-                  }
-                  else if(it.schema.type){
-                    if(it.schema.type==='object'){
-                      var val = it.schema["$$ref"]||'';
-                      if(val.length>0){
-                        val = val.substring(val.lastIndexOf("/")+1);
-                        name+=":"+ val;
-                      }
-                      else{
-                        // the object is put with properties
-                        //console.log('NOT $$ref for object',it.schema);
-                        if(it.schema.properties){
-                          
-                          // name+='{';
-                          // Object.keys(it.schema.properties).forEach((key) => {
-                          //     name+=`${key}:${it.schema.properties[key].type},`
-                          // });
-                          // name+='}';
-                    
-                        }
-                        
-                        
-                      }
-
-                    }
-                    else{
-                      name += ":"+it.schema.type;
-                    }
-                  }
-                }
-              }
-              this.appendValueInput(`val_${it.name}`).appendField(name);
-            });
-            var type="";
-          if (op.requestBody) {
-            
-            if(op.requestBody.content)
-              {
-                var jsonResp= op.requestBody.content['application/json'];
-                if(jsonResp && jsonResp.schema){
-                  var ref=jsonResp.schema["$$ref"];
-                  if(ref){
-                    type = "=>"+ref.substring(ref.lastIndexOf("/")+1);
-                     //var schema=self.openApiDocument.components.schemas[ref.substring(ref.lastIndexOf("/")+1)];
-                    // if(schema){
-                    //   var properties=self.findProperties(schema);
-                    //   properties.forEach((it)=>{
-                    //     this.appendValueInput(`val_${it.key}`).appendField(it.key);
-                    //   });
-                    // }
-                  }
-
-                }
-              }
-            this
-              .appendValueInput('val_values')
-              .appendField('ValueToBeSent' + type)
-              .setCheck();
-              
-              
-          }
-          /*
-          https://github.com/ignatandrei/NETCoreBlockly/issues/159
-          this.appendValueInput('override_Host') 
-              .appendField("override Host");
-          
-          this.appendValueInput('override_Port') 
-              .appendField("override Port");
-
-          */
-         this.setTooltip(`${operationKey} ${root}${key}`);
-          this.setOutput(true, "");
-
-          this.setOnChange((changeEvent:any) =>{
-
-            var warning = '';
-            OpParameters.forEach(it=>{
-
-              if (!this.getInput(`val_${it}`).connection.targetBlock()) {          
-              warning+=`Please add block (variable?) for  ${it} \r\n`;
-              }
-            });
-            if(this.getInput('val_values') && !this.getInput('val_values').connection.targetBlock()) {  
-              warning+=`Please add variable for ValueToBeSent  ${type}`;
-            }
-            if(warning === '')
-              this.setWarningText(null);  
-            else
-              this.setWarningText(warning);
-          
-        });
-        },
-      };
-      javaScript[blocklyTypeName] = function (block:any) {
-        //https://visualapi.azurewebsites.net/blocklyAPIFunctions?v=version
-        //https://visualapi.azurewebsites.net/blockly.html?dom=20211115121043
-        // console.log(blocklyTypeName);
-        const ORDER_NONE = javaScript.ORDER_NONE;
-        const ORDER_ATOMIC = javaScript.ORDER_ATOMIC;
-        console.log('GenerateFunction for ', key,self.openApiDocument.paths);
-        var path = self.openApiDocument.paths[key];
-        var operation = path[operationKey];
-        // console.log('a' , key);
-        // console.log('a' , operationKey);
-        // console.log('b',path);
-        //  console.log('b',operation);
-        // console.log('c',operation.parameters);
-        var parameters = [];
-        if ("parameters" in operation) {
-          parameters = operation.parameters;
-        }
-        var hasBody=false;
-        var hasBodyParameter=parameters.filter((it:any)=>it.in==='body').length>0;
-        if(hasBodyParameter || ('requestBody' in operation)){
-          hasBody=true;
-        }
-      //   if (blocklyTypeName.indexOf("RestWithArgs") > 0) {
-          
-      //     console.log(parameters);
-      //  }
-        var obj :any = {};
-        var objBody :any = {};
-        if(hasBody){
-          obj['val_values'] = javaScript.valueToCode(block, 'val_values', /*javaScript.*/ORDER_ATOMIC);
-          objBody['val_values'] =obj['val_values'];
-        }
-        parameters.forEach((it:any) => {
-          //code +=`
-          obj[`val_${it.name}`] = javaScript.valueToCode(
-            block,
-            `val_${it.name}`,
-            /*javascript.*/ ORDER_ATOMIC
-          );
-          //`;
-        });
-
-        var parameterFunctionDefinition = parameters.map((it:any) => it.name );
-        // console.log(parameterFunctionDefinition);
-        if(hasBody && !hasBodyParameter){          
-            parameterFunctionDefinition.push("values");
-        }
-        parameterFunctionDefinition.push("extraData");
-        // var callingFunctionDefinition = parameters.map(
-        //   (it:any) =>"${" + `obj['val_${it.name}']` +"}" + ","
-        // );
-        
-        
-        // callingFunctionDefinition += "1"; //maybe later we use for logging
-        var code = "function(";
-        code += parameterFunctionDefinition.join(",");
-        var rootSite=self.findRootSite();
-        code += "){\n";
-        code +=`var rootSite="`+rootSite+`";\n`;
-        // code +="window.alert(JSON.stringify(extraData));\n";
-        code +='if(extraData){\n';
-        code +='if(extraData.url && extraData.url.host && extraData.url.host.length>0 ){\n';
-        code +='rootSite =  changeHost(rootSite, extraData.url.host);\n';//it is  wrapper  for new  url
-        code +="};\n";
-        // code +="\n";
-        // code +="window.alert('a'+extraData.url.port.toString().length);";
-        // code +="\n";
-        code +='if(extraData.url && extraData.url.port && extraData.url.port.toString().length>0 ){\n';
-        code +='rootSite  =changePort(rootSite , extraData.url.port);\n';
-        code +='};\n';
-        
-        code +='};\n';
-        //  console.log("basepath",self.basePath);
-        var newKey=key;
-        if(self.basePath.length>0 && self.basePath.endsWith("/") && key.startsWith("/")){
-          newKey=key.substring(1);
-        }
-        var partUrl= self.basePath  + newKey;
-        console.log("all data",self.basePath, key,newKey, partUrl);
-        if(partUrl.startsWith("//")){
-          partUrl=partUrl.replace("//","/");
-        }
-        //code +='window.alert("a"+rootSite);\n';
-        rootSite= rootSite||'';
-        if(rootSite.length>0 && partUrl.startsWith(rootSite)){
-          code +='\n rootSite="";//the root site is in url;\n';          
-        }
-        code += 'var strUrl =rootSite +"'+ partUrl + '";\n';
-        var paramsQuery = parameters.filter((it:any) => it.in === "query");
-        if(paramsQuery.length>0){
-          code += 'strUrl+="?";\n;';
-          var data= paramsQuery.map((it:any)=>`${it.name}={${it.name}}`).join("&");
-          // console.log(data);
-          // console.log('strUrl += "'+data+'";'); 
-          code += 'strUrl += "'+data+'";\n;';
-        }
-
-        var replaceUrl = parameters
-          .filter((it:any) => it.in === "path" || it.in === "query")
-          //.map((it) => `strUrl = strUrl.replace("{${it.name}}",${it.name});`)
-          .map((it:any) => `
-          //this gives error cannot read property 'call' of undefined in acorn
-          //strUrl = strUrl.replace("{${it.name}}",${it.name});
-          {
-            var replaceFInd = "{${it.name}}";
-            var index= strUrl.indexOf(replaceFInd);
-            if(index>=0){
-              var strUrlReplace = strUrl.substring(0,index)+ ${it.name} + strUrl.substring(index+replaceFInd.length);
-              strUrl = strUrlReplace;
-            }
-
-          };`)
-          ;
-        code += replaceUrl.join("\n");
-
-        code +=`\n{var res= ${operationKey}Xhr(strUrl`;
-        if(hasBody) {
-          var values="values";
-          if(hasBodyParameter){
-            values= parameters.filter((it:any)=>it.in==='body')[0].name;
-          }
-          code += `,JSON.stringify(${values})`;
-        }
-        code +=`);\n`;
-        code +="var resJS=JSON.parse(res);\n";
-        code +="if(resJS.statusOK) return resJS.text;\n"
-        code +="errHandler(res);\n}\n";
-        //code +=";}\n";
-
-        // code += "\nreturn strUrl;\n";
-
-        code += `}`;
-        code +="(";
-        parameters.forEach((it:any) => {
-          code += obj[`val_${it.name}`]+",";
-        });
-        if(hasBody && !hasBodyParameter){
-          code += objBody['val_values']+",";
-        }
-        // if(hasBody)
-        //   code +=`${JSON.stringify(objBody)}`;
-        // else
-        var urlReplace="url:{notImportant:1";
-        //https://github.com/ignatandrei/NETCoreBlockly/issues/159
-        
-        // var override_Http = javaScript.valueToCode(block, 'override_Host', /*javascript.*/ ORDER_ATOMIC);
-        // override_Http = override_Http||'';
-        // //window.alert('x'+override_Http);
-        // if(override_Http.length>0)
-        //   urlReplace+=`,host:${override_Http}`;
-        
-        // var override_Port = javaScript.valueToCode(block, 'override_Port', /*javascript.*/ ORDER_ATOMIC);
-        // override_Port= override_Port||'';
-        // //window.alert('x'+override_Http);
-        // if(override_Port.length>0)
-        //   urlReplace+=`,port:${override_Port}`;
-  
-
-        // var override_PortHttp = javaScript.valueToCode(block, 'override_Port ', /*javascript.*/ ORDER_ATOMIC);
-        // window.alert('x'+override_PortHttp);
-        // override_PortHttp= override_PortHttp ||'';
-        // if(override_PortHttp.length>0)
-        //   urlReplace+=`,port:${override_PortHttp}`;//extra parameter for later
-        
-          urlReplace+="}";
-
-          code +=`{${urlReplace}}\n`;
-
-        code +=")";
-
-        //var code =`{GenerateGet(actionInfo)}({argsXHR})`;
-        //console.log(code);
-        // if (blocklyTypeName.indexOf("MathDivideRest") > 0) {
-        //   console.log(code);
-        //   // debugger;
-        // }
-
-        return [code, /*javaScript.*/ ORDER_NONE];
-      };
-    };
-  }
-  findProperties(schema: any):KV[] {
-    var objPropString :KV[]= [];
-    if (schema.properties) {
-      Object.keys(schema.properties).forEach((key) => {
-        //var t = self.TranslateToBlocklyType(schema.properties[key].type);
-        // console.log(key, schema.properties[key]);
-        objPropString.push({ key: key, value: schema.properties[key] });
-      });
-    }
-    return objPropString;
-  }
-
-  
-
-TranslateToBlocklyType(t:any) {
-  if (t === "integer") return "Number";
-  if (t === "string") return "String";
-
-  if (t === "bool") return "Boolean";
-
-  if (t === "array") return "Array";
-  console.error("not found TranslateToBlocklyType item" + t);
-  return "not found type" + t;
-}
-  nameCategSwagger(): any {
-    return `catSwagger${this.findHostNameRegular()}_${this.name}`;
-  }
-  findHostNameRegular(): string {
-    var href = '';
-    if (this.openApiDocument?.host?.length > 0) {
-      var hostData = this.openApiDocument.host;
-      if (Array.isArray(hostData)){
-        href = this.openApiDocument.schemes[0] + '://' + hostData[0];
-      }
-      else if(Array.isArray(this.openApiDocument.schemes)){
-        href = this.openApiDocument.schemes[0] + '://' + hostData;
-      }
-      else{
-        try{
-          const url = new URL(this.swaggerUrl);
-          href= url.protocol +"//"+ url.host;
-        }
-        catch{
-          //assuming it is local
-          href="/";          
-          //throw "cannot find host for "+ this.swaggerUrl;
-        }
-      }
-      // window.alert(href);
-      // href=this.openApiDocument.schemes[0]+"://"+this.openApiDocument.host[0];
-      // console.log('xxx',href);
-    } else {
-      href = this.swaggerUrl;
-    }
-    var hostname = '(localSite)';
-    if (href.startsWith('http://') || href.startsWith('https://')) {
-      var url = new URL(href);
-      var port = url.port ?? 80;
-      hostname = url.hostname + port;
-    }
-    return hostname.split('.').join('');
-  }
-
-  metaBlocks() {
-    var self = this;
-    return function (blocks: any, javaScript: any) {
-      var nameBlock = `meta_swagger_controllers_${self.name}`;
-      blocks[nameBlock] = {
-        init: function () {
-          this.appendDummyInput().appendField('categories_' + self.name);
-          this.setOutput(true, null);
-          this.setColour(30);
-          this.setTooltip('');
-          this.setHelpUrl(self.swaggerUrl);
-        },
-      };
-      javaScript[nameBlock] = function (block: any) {
-        var categ = self.findCategSwaggerFromPaths();
-        var obj = categ.map((it) => {
-          return {
-            name: it,
-            //ops:self.operations.filter(op=>op.controller==it).map(op=>op.id)
-          };
-        });
-        var obj1 = { name: self.name, categories: obj };
-        var code = JSON.stringify(obj1);
-        return [code, javaScript.ORDER_NONE];
-      };
-
-      nameBlock = `meta_swagger_controllers_actions_${self.name}`;
-      blocks[nameBlock] = {
-        init: function () {
-          this.appendDummyInput().appendField('categories_actions' + self.name);
-          this.setOutput(true, null);
-          this.setColour(30);
-          this.setTooltip('');
-          this.setHelpUrl(self.swaggerUrl);
-        },
-      };
-      javaScript[nameBlock] = function (block:any) {
-        var categ = self.findCategSwaggerFromPaths();
-        var obj = categ.map((it) => {
-          return {
-            name: it,
-            ops: self
-              .findfieldXMLFunctions(it)
-              .filter((op:any) => op.id.length > 0)
-              // .map((op:any) => { return { id : op.id, method: op.method };)
-              .map((it) => {
-                return {
-                  method: it.methodAPI,
-                  operation: it.id,
-                  
-                  //ops:self.operations.filter(op=>op.controller==it).map(op=>op.id)
-                };
-              })
-        };
-        });
-        var obj1 = { name: self.name, categories: obj };
-        var code = JSON.stringify(obj1);
-        return [code, javaScript.ORDER_NONE];
-      };
-    };
-  }
-  findCategsFromTags(){
-    
-    var allPaths=this.openApiDocument.paths;
-    // console.log('x',this.openApiDocument);
-    var keys= Object.keys(allPaths);
-    var self=this;
-    keys.forEach(function (key) {
-      var path= allPaths[key];
-      // console.log('x',path);
-
-      if(path ){
-        var objKeys= Object.keys(path);
-        objKeys.forEach(function (objKey) {
-          //console.log('z',path[objKey]);
-
-          var tags=path[objKey].tags;
-        if(tags && tags.length>0)
-        tags.forEach(function (tag:any) {
-          if(!self.cacheCategSwaggerFromPaths.includes(tag)){
-            self.cacheCategSwaggerFromPaths.push(tag);
-            
-          }
-          self.operations.push({ controller:tag, id:key});
-            });
-        });
-        
-      }
-    });
-  }
-  findCategSwaggerFromPaths() {
-    this.findCategsFromTags();
-    if (this.cacheCategSwaggerFromPaths.length > 0)
-      return this.cacheCategSwaggerFromPaths;
-
-    var normalized = this.paths
-      .filter((it:any) => it && it.id && it.id.length > 0)
-      .map((it:any) => {
-        var len = it.id.length;
-        var i = it.id.indexOf('{');
-        while (i > 0) {
-          // /api/v{version}
-          var closing = it.id.indexOf('}', i);
-          if (len - closing < 2) {
-            it.id = it.id.substring(0, i);
-            break;
-          }
-          i = it.id.indexOf('{', closing);
-        }
-
-        return it;
-      })
-      .map((it) => {
-        if (it.id.lastIndexOf('/') !== it.id.length - 1) it.id += '/';
-
-        return it;
-      });
-
-    this.operations = normalized
-      .filter((it) => it.nrOps > 1)
-      //.map(it=>it.id)
-      .map((it) => {
-        var ret = {
-          arr: it.id.split('/').filter((a:string) => a.length > 0),
-          id: it.id,
-        };
-
-        return ret;
-      })
-      .map((it) => {
-        return { controller: it.arr[it.arr.length - 1], id: it.id };
-      });
-
-    var others = normalized
-      .filter((it) => it.nrOps === 1)
-      .map((it) => {
-        return { arr: it.id.split('/').filter((a:string) => a.length > 0), id: it.id };
-      })
-      .map((it) => {
-        if (it.arr.length === 1) return { controller: it.arr[0], id: it.id };
-        return { controller: it.arr[it.arr.length - 2], id: it.id };
-      });
-    this.operations.push(...others);
-
-    this.cacheCategSwaggerFromPaths = [
-      ...Array.from(new Set(this.operations.map((it:any) => it.controller))),
-    ];
-
-    return this.cacheCategSwaggerFromPaths;
-  }
-  findfieldXMLFunctions(controllerName:string){
-    // var allPaths=this.openApiDocument.paths;
-    //var keys= Object.keys(allPaths);
-    
-    var urls = this.operations.filter((it:any) => it.controller === controllerName);
-    // console.log('x'+controllerName, urls);
-    var xmlList = this.fieldXMLFunctions
-      .filter((it:any) => {
-        if (it.id === '') return true;
-        var val = it.id + '/';
-        var existInfields = false;
-        urls.forEach((url:any) => {
-          if (val.startsWith(url.id)) existInfields = true;
-        });
-        if(existInfields) return true;
-        
-        urls.forEach((url:any) => {
-          //url has latest / , but can have also {  for parameters
-            var str=url.id.substring(0,url.id.lastIndexOf('/'))+'{';
-          if (val.startsWith(str)) existInfields = true;
-        });
-
-        return existInfields;
-      });
-      // console.log('x',xmlList);
-      return xmlList;
-  }
-
-}
